@@ -24,13 +24,13 @@ The frontend is available under [http://localhost:8080/](http://localhost:8080/)
 For local development you first have to install `node`, `bower` and `gulp`.
 
 To build the frontend manually following steps have to be executed:
-* npm install
-* bower install
-* gulp build
+* `npm install`
+* `bower install`
+* `gulp build`
 
 When the backend is running you can start the frontend by executing `gulp serve`.
 This launches a browser sync server on your source files in the `src` directory,
-which automatically loads all changes made.
+where all changes made are reloaded automatically.
 
 ## Define Backend Variables
 The variables defined in `src/app/scripts/config.js` can be changed by:
@@ -55,6 +55,5 @@ API_TOKEN=secret
 
 System Environment Variables have higher priority than variables defined in an `.env` file.
 
-```
-Note: API_TOKEN is currently not completely implemented in the Frontend / Backend.
-```
+
+**Note:** API_TOKEN is currently not completely implemented in the Frontend / Backend.
