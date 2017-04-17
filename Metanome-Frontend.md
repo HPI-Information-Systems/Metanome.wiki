@@ -8,26 +8,53 @@ The frontend is structured the following way:
 │   ├──  <Files from Metanome-Frontend Repository>
 │
 ├──  WEB-INF/
-│	├── web.xml 
+│	├── web.xml
 ├──  pom.xml
 ~~~
-The [Metanome-Frontend](https://github.com/HPI-Information-Systems/Metanome-Frontend) repository contains the actual frontend. It is structured according to the [Best Practice Recommendations for Angular App Structure](https://docs.google.com/document/d/1XXMvReO8-Awi1EZXAXS4PzDzdNvV6pGcuaF4Q9821Es/pub). 
+The [Metanome-Frontend](https://github.com/HPI-Information-Systems/Metanome-Frontend) repository contains the actual frontend. It is structured according to the [Best Practice Recommendations for Angular App Structure](https://docs.google.com/document/d/1XXMvReO8-Awi1EZXAXS4PzDzdNvV6pGcuaF4Q9821Es/pub).
 
-## Development setup
+## Using the Frontend
 
+To ensure that users, who checkout Metanome, have all dependencies required by the Metanome Frontend [maven-frontend-plugin](https://github.com/eirslett/frontend-maven-plugin) is used. This will locally install all required dependencies when `mvn clean install` is executed.
+
+The frontend is available under [http://localhost:8080/](http://localhost:8080/).
+
+
+## Development Setup
 For local development you first have to install `node`, `bower` and `gulp`.
 
-To ensure that users, who check out Metanome, have all these dependencies we use the [maven-frontend-plugin](https://github.com/eirslett/frontend-maven-plugin). This will locally install the dependencies when calling `mvn clean install`, so that the user does not have to install anything by himself. 
+To build the frontend manually following steps have to be executed:
+* npm install
+* bower install
+* gulp build
 
-When the backend is running you can start the frontend by executing `gulp serve` in the `src/` directory. This launches a browser sync server on your source files, so you do not have to start the frontend again while making changes to your webapp.
-You can then open the frontend under [http://localhost:8080/](http://localhost:8080/).
-
-For building an optimized version of the metanome application you have to execute `gulp` of `gulp build` in `src/main/webapp`. The optimized version can then be found in `/src/main/webapp/metanome`.
-
+When the backend is running you can start the frontend by executing `gulp serve`.
+This launches a browser sync server on your source files in the `src` directory,
+which automatically loads all changes made.
 
 ## Define Backend Variables
-To define e.g. IP for the backend or other variables defined in `src/app/scripts/config.js` are two possibilities how to define them.
+The variables defined in `src/app/scripts/config.js` can be changed by:
 
-### 1. Export variables as system environment variables 
+### 1. Exporting variables as system environment variables
 
-### 2. Use an `.env` file to define the variables
+Currently to variables can be defined are `APP_ENV`,`API_URL` and `API_TOKEN` where if not defined the default API URL `http://localhost:8081` which requires no API token.
+
+To define an alternative value you have to export the new variable into the system environment
+`export <Variable_Name> = <Variable_Value>`. Before building the frontend.
+
+
+### 2. Using an `.env` file to define the variables
+
+The variables `APP_ENV`,`API_URL` and `API_TOKEN` can be also defined using an `.env` file.
+* Create an .env file in the root directory
+* Define the variables in the `.env`file e.g.:
+```
+API_URL=http://test.com:8081
+API_TOKEN=secret
+```
+
+System Environment Variables have higher priority than variables defined in an `.env` file.
+
+```
+Note: API_TOKEN is currently not completely implemented in the Frontend / Backend.
+```
