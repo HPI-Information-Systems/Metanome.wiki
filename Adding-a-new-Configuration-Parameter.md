@@ -1,4 +1,4 @@
-##Adding a new Configuration Parameter
+## Adding a new Configuration Parameter
 
 For adding a new configuration parameter, you have to do the following steps:
 
