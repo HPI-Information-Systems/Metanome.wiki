@@ -24,7 +24,7 @@ To add an existing algorithm project to the repository the following steps shoul
 1. Remove the version tags of your project and all dependencies to Metanome subprojects; these versions are inherited from the root pom.
 1. Remove unnecessary repository information, e.g., all repositories that are defined in root/parent should not be duplicated.
 1. When copying the `<build>`-tag in the example down below, make sure to adjust the `<Algorithm-Bootstrap-Class>` to the name of your class 
-1. Add the jar file of the new algorithm to the collect.bat and collect.sh files.
+1. Add the jar file of the new algorithm to the collect.bat and collect.sh files found in the root directory.
 
 In the end, the base of your added pom file should look similiar to this:
 ```
