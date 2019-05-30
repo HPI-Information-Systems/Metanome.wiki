@@ -1,0 +1,48 @@
+== Goal of this Guide ==
+Do you want to add a new Algorithm Type but don't know where to start? Look no further, this guide will show you all the Classes and Interfaces you'll have to go through in order to successfully add a new Algorithm Type which should be displayed on the list of algorithms on the Metanome frontpage. 
+In this guide, we'll add the new Type <code>Conditional Inclusion Dependency</code> to the project.
+
+== Creating a new Maven Project and Setting up the Folder Structure ==
+Since Metanome is a giant Maven project with every algorithm being its own smaller Maven project, we first have to ensure that our algorithm is being included when building.
+# Clone the <code>metanome-algorithms</code>-[https://github.com/HPI-Information-Systems/metanome-algorithms repository] 
+# Add a new folder to the root directory. Its name should be the first letter of each word of your Algorithm Type. So for `'''C'''onditional '''I'''nclusion '''D'''ependency` we'll add a folder named `'''cid'''`.
+# Create a pom file named `pom.xml` and a folder named <code>src</code>. The folder will contain the source code and tests itself while the pom file is responsible for building our Algorithm.
+# For the contents of <code>pom.xml</code>, please refer to [ https://github.com/HPI-Information-Systems/Metanome/wiki/Add-an-algorithm-to-the-metanome-algorithms-repository-(internal) this] wiki page.
+At the end, our structure should look like this:
+
+ ├──  metanome-algorithms/
+ │      ├──  cid/
+ │	│	├──  pom.xml
+ │	│	├──  target/ (after initial Maven build)
+ │	│	├──  src/
+ │	│	│	├── test/
+ │	│	│	│	├── java/
+ │	│	│	├── main/
+ │	│	│	│	├── java/
+ │ 	│	│	│	├── resources/
+
+== Implementing the Algorithm Type itself ==
+=== Pre-steps ===
+Every Algorithm Type implements the <code>Algorithm</code>-Interface which returns a <code>Result</code> for a <code>ResultReceiver</code> to receive and process further. Before we can implement our algorithm itself, we have to extend these interfaces with our own implementation first.
+So, we need to go to the main <code>Metanome</code>-[https://github.com/HPI-Information-Systems/Metanome repository] which you should clone if not already done. 
+Instead of flooding the guide with code for our <code>Conditional Inclusion Dependency</code> example, the belonging example files will be linked at the start of each step.
+# We'll start by implementing our <code>Result</code>. This class is returned after an <code>Algorithm</code> was executed. Go to <code>de.metanome.algorithm_integration.results</code> and add your own Result-Class which implements the <code>Result</code>-Interface. Name the class after the name of the Algorithm Type you want to add, eg. <code>ConditionalInclusionDependency</code>. Specify all the variables the result of your algorithm should return. Implement <code>sendResultTo</code> by <code>resultReceiver.receiveResult(this)</code>. Make sure the <code>JsonTypeName</code>-Annotation matches the one of your class.
+# So we send our result to an <code>OmniscientResultReceiver</code> in <code>de.metanome.algorithm_integration.result_receiver</code> which extends all of the Algorithms` <code>ResultReceiver</code>`s. Add your own, upcoming one by adding the suffix '''ResultReceiver''' to the name of your Algorithm and create the class, eg. <code>ConditionalInclusionDependencyResultReceiver</code>.
+# Write your <code>ResultReceiver</code> interface in the same package. It should at least specify the methods shown in the example so you can receive and evaluate a result.
+# Add a new interface to <code>de.metanome.algorithm_integration.algorithm_types</code> which extends the <code>Algorithm</code>-Interface that you can find in <code>de.metanome.algorithm_integration</code>. Define the method shown in the example to set your <code>ResultReceiver</code> in the implementation.
+=== Algorithm implementation ===
+After everything we need to use is set up, go back to your folder in <code>metanome-algorithms</code> and create a class named after the abbreviation of your algorithm which implements at least your added <code>Algorithm</code>-Class. Here you can implement the algorithm's logic. <code>execute()</code> can be seen as the <code>main</code>-method of the class and is called when performing the algorithm.   
+
+=== Don't forget your tests! ===
+As any good programmer would, you shouldn't forget about testing your code. So, go into src/test and write your tests using the junit framework. Consider naming your tests like <code>test<Method Name><Input><Expected Outcome></code> for convenience when debugging. When done, go back to your algorithm`s pom file and ensure that you've added 
+ <nowiki>   <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.12</version>
+      <scope>test</scope>
+    </dependency> </nowiki>
+in the <code><dependencies></code>-tag. If you've copied the pom file layout from the previous step, you already have it included. To run your tests, either run <code>mvn test</code> in your algorithm`s root folder (eg metanome-algorithms/cid in our example) or directly run it in the IDE of your choice.
+
+== Adding your Algorithm to the Backend ==
+
+== Last but not least: Displaying your Algorithm on the Frontend ==
