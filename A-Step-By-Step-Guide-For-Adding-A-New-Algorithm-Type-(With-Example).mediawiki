@@ -29,7 +29,7 @@ Instead of flooding the guide with code for our <code>Conditional Inclusion Depe
 # We'll start by implementing our <code>Result</code>. This class is returned after an <code>Algorithm</code> was executed. Go to <code>de.metanome.algorithm_integration.results</code> and add your own Result-Class which implements the <code>Result</code>-Interface. Name the class after the name of the Algorithm Type you want to add, eg. <code>ConditionalInclusionDependency</code>. Specify all the variables the result of your algorithm should return. Implement <code>sendResultTo</code> by <code>resultReceiver.receiveResult(this)</code>. Make sure the <code>JsonTypeName</code>-Annotation matches the one of your class.
 # So we send our result to an <code>OmniscientResultReceiver</code> in <code>de.metanome.algorithm_integration.result_receiver</code> which extends all of the Algorithms` <code>ResultReceiver</code>`s. Add your own, upcoming one by adding the suffix '''ResultReceiver''' to the name of your Algorithm and create the class, eg. <code>ConditionalInclusionDependencyResultReceiver</code>.
 # Write your <code>ResultReceiver</code> interface in the same package. It should at least specify the methods shown in the example so you can receive and evaluate a result.
-# Add a new interface to <code>de.metanome.algorithm_integration.algorithm_types</code> which extends the <code>Algorithm</code>-Interface that you can find in <code>de.metanome.algorithm_integration</code>. Define the method shown in the example to set your <code>ResultReceiver</code> in the implementation.
+# Add a new interface to <code>de.metanome.algorithm_integration.algorithm_types</code> which extends the <code>Algorithm</code>-Interface that you can find in <code>de.metanome.algorithm_integration</code>, eg. <code>ConditionalInclusionDependencyAlgorithm</code>. Define the method shown in the example to set your <code>ResultReceiver</code> in the implementation.
 === Algorithm implementation ===
 After everything we need to use is set up, go back to your folder in <code>metanome-algorithms</code> and create a class named after the abbreviation of your algorithm which implements at least your added <code>Algorithm</code>-Class. Here you can implement the algorithm's logic. <code>execute()</code> can be seen as the <code>main</code>-method of the class and is called when performing the algorithm.   
 
@@ -44,5 +44,8 @@ As any good programmer would, you shouldn't forget about testing your code. So, 
 in the <code><dependencies></code>-tag. If you've copied the pom file layout from the previous step, you already have it included. To run your tests, either run <code>mvn test</code> in your algorithm`s root folder (eg metanome-algorithms/cid in our example) or directly run it in the IDE of your choice.
 
 == Adding your Algorithm to the Backend ==
+Now that we've implemented the algorithm itself, we've got to include it to Metanome's backend in order for the server to be able to execute it as well. The required steps can be divided into two parts: one that requires you to implement additional logic to your algorithm and another that extends existing constructs which are rather copy-paste-ish.
+=== Listings ===
+# 
 
 == Last but not least: Displaying your Algorithm on the Frontend ==
