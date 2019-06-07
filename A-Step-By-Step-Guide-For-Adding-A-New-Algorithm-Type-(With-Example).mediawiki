@@ -69,7 +69,15 @@ In the post processing, one can define additional information their Algorithm Ty
 # <code>de.metanome.backend.result_postprocessing.result_ranking</code>:<br /> Add your own class which extends <code>Ranking</code>. Add a full constructor, override <code>calculateIndependentRankings(...)</code> and <code>calculateDependentRankings(...)</code>.
 # <code>de.metanome.backend.result_postprocessing.ResultPostProcessor</code>:<br /> Add an if-statement in  <code>analyzeAndStoreResults(...)</code>. It's structure can be taken from existing Algorithm Types and adjusted for your one.
 === Writing Tests For The Backend === 
-Fullfill at least following test criteria:
+To test all the addditions you just made, we also have to extend existing test classes. For that, we first have to create an ''Example Algorithm'' for your Algorithm Type on which the tests are executed on.
+# Go to <code>Metanome/testing_algorithms</code> and add a folder for your Algorithm Type. Make sure to also include it in the root <code>pom.xml</code>.
+# In your subdirectory, set up a new Maven Project by creating your own <code>pom.xml</code>. Its contents can mostly be the same as the example's - just make sure to adjust <code><artifactId></code>, <code><name></code> and <code><Algorithm-Bootstrap-Class></code> to your Algorithm Type.
+# Add a <code>.gitignore</code> and <code>pom.xml.versionsBackup</code> to your subdirectory. These can be copied from the example.
+# In <code>src/main</code>, write an <code>ExampleAlgorithm</code>-class, which extends your Algorithm Type's Algorithm and all the Interfaces from <code>de.metanome.algorithm_integration</code> your Algorithm Type is depended on.
+# In <code>src/test</code>, write an <code>ExampleAlgorithmTest</code>-class, which should at least test your Example Algorithm on execution and if its configuration requirements are properly set.
+# After that, build the Maven Project of your subdirectory.
+# Go to <code>/target</code> and copy the <code>jar</code> file to <code>\Metanome\backend\src\test\resources\algorithms</code>. Rename it similiar to the other ones.
+Now you can write the tests themselves and initialize your Algorithm as the <code>jar</code> you just added. For the tests, you should at least include the following:
 # <code>de.metanome.backend.algorithm_execution.AlgorithmExecutorTest</code>:<br /> Add a method <code>testExecuteYourAlgorithmTypeAlgorithm</code> which tests if your Algorithm is even executed.
 # <code>de.metanome.backend.resources.AlgorithmResourceTest</code>:<br /> Add a method <code>testListYourAlgorithmTypeAlgorithms</code> which tests <code>de.metanome.backende.resources.AlgorithmResource getAll()</code>.
 # <code>de.metanome.backend.result_receiver.ResultPrinterTest</code>:<br /> Add a method <code>testWriteYourAlgorithmType</code> which tests the functionality of your Algorithm Type's <code>ResultPrinter</code>.
