@@ -43,9 +43,46 @@ As any good programmer would, you shouldn't forget about testing your code. So, 
     </dependency> </nowiki>
 in the <code><dependencies></code>-tag. If you've copied the pom file layout from the previous step, you already have it included. To run your tests, either run <code>mvn test</code> in your algorithm`s root folder (eg metanome-algorithms/cid in our example) or directly run it in the IDE of your choice.
 
-== Adding your Algorithm to the Backend ==
-Now that we've implemented the algorithm itself, we've got to include it to Metanome's backend in order for the server to be able to execute it as well. The required steps can be divided into two parts: one that requires you to implement additional logic to your algorithm and another that extends existing constructs which are rather copy-paste-ish.
-=== Listings ===
-# 
+== Adding Your Algorithm To The Backend ==
+Now that we've implemented the algorithm itself, we've got to include it to Metanome's backend in order for the server to be able to execute it as well. The required steps can be divided into two parts: one that requires you to implement additional logic to your algorithm and another that extends existing constructs which are rather copy-paste-ish. For them, just use the same structure as the already existing algorithms and change the names.
+=== Extending and Adjusting Pre-Existing Structures ===
+For the first few points, go to the package <code>de.metanome.backend.results_db</code>. As the name suggests, this package defines the database for an Algorithm Type's result which we defined earlier. Since a result is dependent from an Algorithm Type, we have to add which algorithm produces which result.
+# <code>AlgorithmType</code>:<br /> Add your Algorithm Type to the enumeration. As a convention, an item should be named as the abbreviation of your Algorithm Type in all caps, eg. <code>CID</code>.
+# <code>Resulttype</code>:<br />Add your result type to the enumeration. As a convention, an item should be named as the abbreviation of your Algorithm Type in all caps, eg. <code>CID</code>. 
+# <code>Algorithm</code>: <br /> At the beginning of the class under '''OUTPUT''', add a protected boolean named after your Algorithm Type. In <code>Algorithm(String fileName, Set<Class<?>> algorithmInterfaces)</code> under '''OUTPUT''', set that boolean by checking if <code>algorithmInterfaces</code> contains your Algorithm Type's interface. Add a getter and setter for your boolean. Lastly, add it to <code>toString()</code>.
+# <code>AlgorithmContentEquals</code>:<br /> Update <code>contentEquals(...)</code> by adding an if-statement for your Algorithm Type.
+# <code>de.metanome.backend.algorithm_execution.AlgorithmExecutor</code>:<br /> In <code>executeAlgorithm(...)</code> add an if-statement for your Algorithm Type.
+# <code>de.metanome.backend.algorithm_loading.AlgorithmAnalyzer</code>:<br /> In <code>analyzerInterfaces()</code> add an if-statement for your Algorithm Type.
+# <code>de.metanome.backend.resources.AlgorithmResource</code>:<br /> Import your Algorithm Type. Add the method <code>list<YourAlgorithmTypeName>s()</code> and adjust the annotations. In <code>listAlgorithms()</code> add an if-statement for your Algorithm Type. Lastly, add your Algorithm Type to <code>setAlgorithmTypes(...)</code>
+For the last bit, go to <code>de.metanome.backend.result_receiver</code>. This package is responsible for outputting an Algorithm Type's result.
+# <code>ResultReceiver</code>:<br /> Add the overloaded function <code>acceptResult(YourAlgorithmType result)</code>.
+# <code>ResultCache</code>:<br /> Add the overloaded function <code>receiveResult(YourAlgorithmType yourAlgorithmType)</code>.
+# <code>ResultCounter</code>:<br /> Add the overloaded function <code>receiveResult(YourAlgorithmType yourAlgorithmType)</code>.
+# <code>ResultPrinter</code>:<br /> Add the overloaded function <code>receiveResult(YourAlgorithmType yourAlgorithmType)</code>.
+# <code>ResultReader</code>:<br /> In <code>convertString(...)</code> add an if-statement for your Algorithm Type. You can either use your own format or use JSON. Using JSON might be slower.
+=== Adding Additional Logic AKA The Post Processing === 
+In the post processing, one can define additional information their Algorithm Type should collect after excution about the gotten result, eg. ''dependant column ratio''. Our example has added a few values to show how it could look like. If you don't want any, you might want to check out all post processing classes of <code>Matching Dependency</code>. If you want many, we recommend <code>Functional Dependency</code>. For more information about post processing, go [https://github.com/HPI-Information-Systems/Metanome/wiki/Result-Post-Processing here].
+# <code>de.metanome.backend.result_postprocessing.result_comparator</code>:<br /> Add your own class which extends <code>ResultComparator<YourAlgorithmTypeResult></code>. Define the variables for the information you want to calculate as static final Strings. Add the required constructor and the compare method which should compare every attribute of the parameters on equality.
+# <code>de.metanome.backend.result_postprocessing.results</code>:<br /> Add your own class which extends <code>RankingResult</code>. Here you specify accessors for your previously defined variables. Add an empty constructor, one which initializes your variables for an instance of your Algorithm Type and add getters and setters. Overwriting <code>equals(...)</code> and <code>hashCode()</code> is not required, but good practice.
+# <code>de.metanome.backend.result_postprocessing.result_analyzer</code>:<br /> Add your own class which extends <code>ResultAnalyzer<YourAlgorithmType, YourAlgorithmTypeResult></code>. Override <code>analyzeResultsDataIndependent(...)</code>, <code>analyzeResultsDataDependent(...)</code> and <code>convertResults(...)</code>. If you're not doing any analysing at all, you can do it just like in the example. If not, we recommend to look into <code>FunctionalDependencyResultAnalyzer</code>.
+# <code>de.metanome.backend.result_postprocessing.result_store</code>:<br /> Add your own class which extends <code>ResultStore<YourAlgorithmTypeResult></code>. Override <code>getResultComparator(...)</code> by creating and returning a new YourAlgorithmResultComparator from the given parameters.
+# <code>de.metanome.backend.result_postprocessing.result_ranking</code>:<br /> Add your own class which extends <code>Ranking</code>. Add a full constructor, override <code>calculateIndependentRankings(...)</code> and <code>calculateDependentRankings(...)</code>.
+# <code>de.metanome.backend.result_postprocessing.ResultPostProcessor</code>:<br /> Add an if-statement in  <code>analyzeAndStoreResults(...)</code>. It's structure can be taken from existing Algorithm Types and adjusted for your one.
+=== Writing Tests For The Backend === 
+Fullfill at least following test criteria:
+# <code>de.metanome.backend.algorithm_execution.AlgorithmExecutorTest</code>:<br /> Add a method <code>testExecuteYourAlgorithmTypeAlgorithm</code> which tests if your Algorithm is even executed.
+# <code>de.metanome.backend.resources.AlgorithmResourceTest</code>:<br /> Add a method <code>testListYourAlgorithmTypeAlgorithms</code> which tests <code>de.metanome.backende.resources.AlgorithmResource getAll()</code>.
+# <code>de.metanome.backend.result_receiver.ResultPrinterTest</code>:<br /> Add a method <code>testWriteYourAlgorithmType</code> which tests the functionality of your Algorithm Type's <code>ResultPrinter</code>.
+# <code>de.metanome.backend.results_db.AlgorithmContentEqualsTest</code>:<br /> Add your Algorithm Type to <code>buildEqualAlgorithm()</code> and <code>testContentEqualsLeftNull()</code>.
+# <code>de.metanome.backend.results_db.AlgorithmTest</code>:<br /> Add your Algorithm Type to <code>testConstructorWihInterfaces()</code> and <code>testConstructorFull()</code>.
+# Add classes to the <code>de.metanome.backend.result_postprocessing</code>-packages if your algorithm performs post processing. Since the example doesn't, it's left out.
 
 == Last but not least: Displaying your Algorithm on the Frontend ==
+To Display your Algorithm Type on the website, we have to modify a few files in the [https://github.com/HPI-Information-Systems/Metanome-Frontend Frontend]. If not already done, set it up as a submodule. For that, go to <code>src/app</code>. Again, most of what you have to do is copy the structure of the existing ones and adjust it to your Algorithm Type. 
+# <code>/history/history.controller.js</code>:<br /> In <code>loadExecution()</code> add an if-statement for your Algorithm Type and push it to <code>$scope.content</code>.
+# <code>/new/new.controller.js</code>:<br /> In <code>initializeAlgorithmList()</code> add a list element for your Algorithm Type to <code>algorithmCategoryNames</code>. In <code>openNewAlgorithm()</code> add a map element for your Algorithm Type to <code>obj</code>. In <code>executeAlgorithm()</code> add a string concatenation for your Algorithm Type to <code>url</code>. 
+# <code>/result/result.controller.js</code>:<br /> At the start of the class under '''VARIABLE DEFINITIONS''' add an element for your Algorithm Type to <code>$scope</code> and define its properties. Write a method <code>loadYourAlgorithmType()</code> which you call by adding an if-statement In <code>init()</code>. Write a method <code>onPageYourAlgorithmType'sAbbrevation()</code>.
+# <code>/result/result.html</code>:<br /> Add a <code>md-card</code> for your Algorithm Type to add it as a new element in the table.
+
+== You Did It, Now Build It! ==
+After all these steps, your Algorithm Type is successfully integrated into the Metanome Project. Congrats! 🎉 All that's left to do is build the Maven project and see it appearing on the front page.
