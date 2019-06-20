@@ -76,13 +76,13 @@ To test all the addditions you just made, we also have to extend existing test c
 # In <code>src/main</code>, write an <code>ExampleAlgorithm</code>-class, which extends your Algorithm Type's Algorithm and all the Interfaces from <code>de.metanome.algorithm_integration</code> your Algorithm Type is depended on.
 # In <code>src/test</code>, write an <code>ExampleAlgorithmTest</code>-class, which should at least test your Example Algorithm on execution and if its configuration requirements are properly set.
 # After that, build the Maven Project of your subdirectory.
-# Go to <code>/target</code> and copy the <code>jar</code> file to <code>\Metanome\backend\src\test\resources\algorithms</code>. Rename it similiar to the other ones.
+# Go to <code>/target/pom.xml</code> and add your example algorithm in <code><plugin></code> and <code>dependencies</code>.
 Now you can write the tests themselves and initialize your Algorithm as the <code>jar</code> you just added. For the tests, you should at least include the following:
 # <code>de.metanome.backend.algorithm_execution.AlgorithmExecutorTest</code>:<br /> Add a method <code>testExecuteYourAlgorithmTypeAlgorithm</code> which tests if your Algorithm is even executed.
 # <code>de.metanome.backend.resources.AlgorithmResourceTest</code>:<br /> Add a method <code>testListYourAlgorithmTypeAlgorithms</code> which tests <code>de.metanome.backende.resources.AlgorithmResource getAll()</code>.
 # <code>de.metanome.backend.result_receiver.ResultPrinterTest</code>:<br /> Add a method <code>testWriteYourAlgorithmType</code> which tests the functionality of your Algorithm Type's <code>ResultPrinter</code>.
 # <code>de.metanome.backend.results_db.AlgorithmContentEqualsTest</code>:<br /> Add your Algorithm Type to <code>buildEqualAlgorithm()</code> and <code>testContentEqualsLeftNull()</code>.
-# <code>de.metanome.backend.results_db.AlgorithmTest</code>:<br /> Add your Algorithm Type to <code>testConstructorWihInterfaces()</code> and <code>testConstructorFull()</code>.
+# <code>de.metanome.backend.results_db.AlgorithmTest</code>:<br /> Add your Algorithm Type to <code>testConstructorWithInterfaces()</code> and <code>testConstructorFull()</code>.
 # Add classes to the <code>de.metanome.backend.result_postprocessing</code>-packages if your algorithm performs post processing. Since the example doesn't, it's left out.
 
 == Last but not least: Displaying your Algorithm on the Frontend ==
