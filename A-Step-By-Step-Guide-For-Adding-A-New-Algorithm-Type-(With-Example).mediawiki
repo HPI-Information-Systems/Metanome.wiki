@@ -49,11 +49,9 @@ Now that we've implemented the algorithm itself, we've got to include it to Meta
 For the first few points, go to the package <code>de.metanome.backend.results_db</code>. As the name suggests, this package defines the database for an Algorithm Type's result which we defined earlier. Since a result is dependent from an Algorithm Type, we have to add which algorithm produces which result.
 # <code>AlgorithmType</code>:<br /> Add your Algorithm Type to the enumeration. As a convention, an item should be named as the abbreviation of your Algorithm Type in all caps, eg. <code>CID</code>.
 # <code>Resulttype</code>:<br />Add your result type to the enumeration. As a convention, an item should be named as the abbreviation of your Algorithm Type in all caps, eg. <code>CID</code>. 
-# <code>Algorithm</code>: <br /> At the beginning of the class under '''OUTPUT''', add a protected boolean named after your Algorithm Type. In <code>Algorithm(String fileName, Set<Class<?>> algorithmInterfaces)</code> under '''OUTPUT''', set that boolean by checking if <code>algorithmInterfaces</code> contains your Algorithm Type's interface. Add a getter and setter for your boolean. Lastly, add it to <code>toString()</code>.
-# <code>AlgorithmContentEquals</code>:<br /> Update <code>contentEquals(...)</code> by adding an if-statement for your Algorithm Type.
+# <code>Algorithm</code>: <br /> At the beginning of the class under '''OUTPUT''', add a protected boolean named after your Algorithm Type. In the constructor <code>Algorithm(String fileName, Set<Class<?>> algorithmInterfaces)</code> under '''INPUT''', set that boolean by checking if <code>algorithmInterfaces</code> contains your Algorithm Type's interface. Add a getter and setter for your boolean. To ensure correct mapping from the set to your variable, adjust the setter to look like the other ones. Additionally, add an if-statement in <code>setAlgorithmTypeProperty(AlgorithmType algorithmType, boolean hasAlgorithmType)</code>.
 # <code>de.metanome.backend.algorithm_execution.AlgorithmExecutor</code>:<br /> In <code>executeAlgorithm(...)</code> add an if-statement for your Algorithm Type.
-# <code>de.metanome.backend.algorithm_loading.AlgorithmAnalyzer</code>:<br /> In <code>analyzerInterfaces()</code> add an if-statement for your Algorithm Type.
-# <code>de.metanome.backend.resources.AlgorithmResource</code>:<br /> Import your Algorithm Type. Add the method <code>list<YourAlgorithmTypeName>s()</code> and adjust the annotations. In <code>listAlgorithms()</code> add an if-statement for your Algorithm Type. Lastly, add your Algorithm Type to <code>setAlgorithmTypes(...)</code>
+# <code>de.metanome.backend.resources.AlgorithmResource</code>:<br /> Import your Algorithm Type. Add the method <code>list<YourAlgorithmTypeName>s()</code> and adjust the annotations. 
 For the last bit, go to <code>de.metanome.backend.result_receiver</code>. This package is responsible for outputting an Algorithm Type's result.
 # <code>ResultReceiver</code>:<br /> Add the overloaded function <code>acceptResult(YourAlgorithmType result)</code>.
 # <code>ResultCache</code>:<br /> Add the overloaded function <code>receiveResult(YourAlgorithmType yourAlgorithmType)</code>.
@@ -81,8 +79,6 @@ Now you can write the tests themselves and initialize your Algorithm as the <cod
 # <code>de.metanome.backend.algorithm_execution.AlgorithmExecutorTest</code>:<br /> Add a method <code>testExecuteYourAlgorithmTypeAlgorithm</code> which tests if your Algorithm is even executed.
 # <code>de.metanome.backend.resources.AlgorithmResourceTest</code>:<br /> Add a method <code>testListYourAlgorithmTypeAlgorithms</code> which tests <code>de.metanome.backende.resources.AlgorithmResource getAll()</code>.
 # <code>de.metanome.backend.result_receiver.ResultPrinterTest</code>:<br /> Add a method <code>testWriteYourAlgorithmType</code> which tests the functionality of your Algorithm Type's <code>ResultPrinter</code>.
-# <code>de.metanome.backend.results_db.AlgorithmContentEqualsTest</code>:<br /> Add your Algorithm Type to <code>buildEqualAlgorithm()</code> and <code>testContentEqualsLeftNull()</code>.
-# <code>de.metanome.backend.results_db.AlgorithmTest</code>:<br /> Add your Algorithm Type to <code>testConstructorWithInterfaces()</code> and <code>testConstructorFull()</code>.
 # Add classes to the <code>de.metanome.backend.result_postprocessing</code>-packages if your algorithm performs post processing. Since the example doesn't, it's left out.
 
 == Last but not least: Displaying your Algorithm on the Frontend ==
