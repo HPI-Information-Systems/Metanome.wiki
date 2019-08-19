@@ -1,6 +1,6 @@
 == Goal of this Guide ==
 Do you want to add a new Algorithm Type but don't know where to start? Look no further, this guide will show you all the Classes and Interfaces you'll have to go through in order to successfully add a new Algorithm Type which should be displayed on the list of algorithms on the Metanome frontpage. 
-In this guide, we'll add the new Type <code>Conditional Inclusion Dependency</code> to the project. If you want a reference, see the corresponding pull request (https://github.com/HPI-Information-Systems/Metanome/pull/398/files) but '''caution''': Some code could be outdated due to refactorings. Always check a file's status in the master branch. 
+In this guide, we'll add the new Type <code>Conditional Inclusion Dependency</code> to the project. If you want a reference, see the corresponding [https://github.com/HPI-Information-Systems/Metanome/pull/398/files pull request] but '''caution''': Some code could be outdated due to refactorings. Always check a file's status in the master branch. 
 
 == Creating a new Maven Project and Setting up the Folder Structure ==
 Since Metanome is a giant Maven project with every algorithm being its own smaller Maven project, we first have to ensure that our algorithm is being included when building.
