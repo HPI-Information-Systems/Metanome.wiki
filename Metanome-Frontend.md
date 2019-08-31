@@ -19,6 +19,8 @@ To ensure that users, who checkout Metanome, have all dependencies required by t
 
 The frontend is available under [http://localhost:8080/](http://localhost:8080/).
 
+## Making changes to the Frontend
+You either change the Frontend subfolder in the Metanome folder or clone the Frontend repository separately. Commit and push in the edited folder. You will now see a change in the Metanome folder, which updates the commit hash the subdirectory (the Frontend) points to. Commit and push that too.
 
 ## Development Setup
 For local development you first have to install `node`, `bower` and `gulp`.
